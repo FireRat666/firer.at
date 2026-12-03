@@ -6,9 +6,11 @@
  *   scripts like this and this file activates them:
  *     <script type="text/plain" data-category="analytics" data-src="https://..."></script>
  *     <script type="text/plain" data-category="analytics"> inline code </script>
- * - The choice is saved in localStorage (not a cookie). Any element with
- *   data-consent-open reopens the banner, as does window.fireConsent.open().
- * - Inside Banter (window.isBanter) the banner is never shown.
+ * - Load it from https://firer.at/scripts/consent.js on any firer.at subdomain. The choice is
+ *   saved in a firerat_consent cookie on .firer.at, so one answer covers every subdomain
+ *   (plus localStorage as a fallback). Any element with data-consent-open reopens the banner,
+ *   as does window.fireConsent.open().
+ * - Inside a VR space (window.isBanter / window.BS / bs-loaded) the banner is never shown.
  */
 (function () {
   "use strict";
@@ -18,19 +20,41 @@
 
   var STORAGE_KEY = "firerat-consent";
   var CONSENT_VERSION = 1; // bump to ask everyone again (e.g. when adding a new tracker)
-  var PRIVACY_URL = "/privacy.html";
+  var COOKIE_NAME = "firerat_consent";
+  var COOKIE_DAYS = 365;
+  var PRIVACY_URL = "https://firer.at/privacy.html";
+
+  // Share the choice across firer.at and all its subdomains.
+  function cookieDomain() {
+    var h = location.hostname;
+    return (h === "firer.at" || /\.firer\.at$/.test(h)) ? "; domain=.firer.at" : "";
+  }
+
+  function parseChoice(raw) {
+    try {
+      var c = JSON.parse(raw);
+      return c && c.v === CONSENT_VERSION && typeof c.analytics === "boolean" ? c : null;
+    } catch (e) { return null; }
+  }
 
   function readChoice() {
-    try {
-      var c = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      return c && c.v === CONSENT_VERSION ? c : null;
-    } catch (e) { return null; }
+    var m = document.cookie.match(new RegExp("(?:^|; )" + COOKIE_NAME + "=([^;]*)"));
+    var c = m ? parseChoice(decodeURIComponent(m[1])) : null;
+    if (c) return c;
+    try { return parseChoice(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
   }
 
   function saveChoice(analytics) {
     var c = { v: CONSENT_VERSION, analytics: !!analytics, ts: new Date().toISOString() };
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(c)); } catch (e) {}
+    var raw = JSON.stringify(c);
+    document.cookie = COOKIE_NAME + "=" + encodeURIComponent(raw) + "; max-age=" + (COOKIE_DAYS * 86400) +
+      "; path=/" + cookieDomain() + "; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+    try { localStorage.setItem(STORAGE_KEY, raw); } catch (e) {}
     return c;
+  }
+
+  function inVRSpace() {
+    return !!(window.isBanter || window.BS || document.documentElement.classList.contains("in-space"));
   }
 
   function loadCloudflare() {
@@ -156,7 +180,11 @@
   window.fireConsent = {
     open: openBanner,
     get: readChoice,
-    reset: function () { try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} openBanner(); }
+    reset: function () {
+      document.cookie = COOKIE_NAME + "=; max-age=0; path=/" + cookieDomain();
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      openBanner();
+    }
   };
 
   function init() {
@@ -172,8 +200,9 @@
       if (choice.analytics) activate("analytics");
       return;
     }
-    // Banter's in-world browser: no banner, analytics stays off.
-    if (window.isBanter) return;
+    // Inside a VR space (Banter/Altspace): no banner, analytics stays off.
+    window.addEventListener("bs-loaded", closeBanner);
+    if (inVRSpace()) return;
     // Global Privacy Control means "don't track me": treat it as a no without asking.
     if (navigator.globalPrivacyControl === true) return;
     openBanner();
