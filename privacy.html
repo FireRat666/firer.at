@@ -62,7 +62,7 @@
     <script src="./scripts/RandomBG.js"></script>
     
     <!-- Analytics & Privacy Consent -->
-    <script src="https://cookiechimp.com/widget/mV3trJ.js"></script>
+    <script src="/scripts/consent.js" defer></script>
     <script type="text/plain" data-src="https://www.googletagmanager.com/gtag/js?id=G-HSMS8JERQ2"
     data-category="analytics" data-service="Google Analytics" ></script>
     <script type="text/plain" data-category="analytics" data-service="Google Analytics" >
@@ -107,23 +107,37 @@
         </p>
         
         <br>
-        <h2>Cookies</h2>
+        <h2>Analytics &amp; Cookies</h2>
         <p>
-          Where necessary, this website uses cookies to store information about a visitor’s preferences and history to present customized content or improve functionality.
-        </p> 
-        
-        <br>
-        <h2>Advertising & Third Parties</h2>
-        <p>
-          Third-party service providers (such as analytics tools) may use cookies, scripts, or beacons to track visitor activity. 
-          This tracking is done directly by the third parties through their own servers and is subject to their respective privacy policies. 
-          This website has no access or control over cookies or scripts used by third parties.
+          This website uses two analytics services:
         </p>
-        
-        <p>Below are links to the policies of our third-party integrations:</p>
         <ul>
+          <li>
+            <strong>Cloudflare Web Analytics</strong> runs for every visitor. It does not use cookies or local storage, and it does not
+            track you across sites. It only counts page views, referring pages, browser and device type, and country.
+          </li>
+          <li>
+            <strong>Google Analytics</strong> only runs if you click "Allow" on the analytics prompt. It sets cookies
+            (<code>_ga</code> and <code>_ga_*</code>) so it can tell visits apart and see which pages people use.
+            If you choose "No thanks", or your browser sends a Global Privacy Control signal, it never loads.
+          </li>
+        </ul>
+        <p>
+          Your choice is saved in your browser's local storage (not a cookie) so you aren't asked on every page.
+          You can change it at any time. If you withdraw consent, the Google Analytics cookies are deleted.
+        </p>
+        <p>
+          <button type="button" data-consent-open style="cursor:pointer; padding:10px 16px; border-radius:10px; border:1px solid rgba(0,255,68,.4); background:rgba(0,255,68,.08); color:#f5f7f6; font:600 14px/1 Inter, sans-serif;">Change cookie settings</button>
+        </p>
+
+        <br>
+        <h2>Third Parties</h2>
+        <p>
+          The analytics services above process data on their own servers and under their own privacy policies:
+        </p>
+        <ul>
+          <li><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a></li>
           <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Analytics</a></li>
-          <li><a href="https://cookiechimp.com/privacy" target="_blank" rel="noopener noreferrer">Cookie Chimp</a></li>
         </ul>
         
         <br>
@@ -136,7 +150,7 @@
         <br>
         <h2>Changes to this Policy</h2>
         <p>
-          This Privacy Policy is effective as of 2024-08-07 and will remain in effect except concerning any changes in its provisions in the future. 
+          This Privacy Policy is effective as of 2026-12-03 and will remain in effect except concerning any changes in its provisions in the future. 
           I reserve the right to update or change my Privacy Policy at any time and you should check this page periodically.
         </p> 
         
