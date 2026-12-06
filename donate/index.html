@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support FireRat</title>
+  <meta name="description" content="Tip FireRat for the free tools, games and worlds made for Altspace." />
+  <link rel="icon" href="https://firer.at/files/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #040605;
+      --panel: #0b120e;
+      --panel-2: #111c15;
+      --line: rgba(255, 255, 255, 0.12);
+      --green: #00ff44;
+      --mint: #00ffaa;
+      --fire: #ff7a1a;
+      --fire-hot: #ffc93c;
+      --ember: #ff3d2e;
+      --text: #f5f7f6;
+      --muted: #a9b8b0;
+      --bad: #ff6b5e;
+      --grad-fire: linear-gradient(120deg, #ffc93c 0%, #ff7a1a 45%, #ff3d2e 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 15% 85%, rgba(255, 110, 20, 0.22) 0%, transparent 45%),
+        radial-gradient(ellipse at 95% 0%, rgba(0, 255, 140, 0.10) 0%, transparent 45%),
+        var(--bg);
+    }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 16px 40px; display: grid; gap: 24px; grid-template-columns: 300px 1fr; align-items: start; }
+    header { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; }
+    header img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; }
+    h1 { font-family: 'Outfit', sans-serif; font-size: 40px; font-weight: 800; line-height: 1.05; }
+    h1 .hot { background: var(--grad-fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .blurb { color: var(--muted); font-size: 17px; margin-top: 4px; }
+    .close { margin-left: auto; width: 56px; height: 56px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel-2); font-size: 26px; display: none; }
+
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+    h2 { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .hint { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+
+    .qr-card { text-align: center; }
+    .qr { width: 100%; max-width: 240px; aspect-ratio: 1; display: block; margin: 0 auto 12px; background: #fff; border-radius: 14px; padding: 10px; image-rendering: pixelated; }
+    .short { font-family: 'Outfit', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: 0.01em; color: var(--fire-hot); word-break: break-all; }
+
+    .right { display: grid; gap: 20px; }
+    .amounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 10px; }
+    .amount, .key, .platform, .send {
+      border: 1px solid var(--line); background: var(--panel-2); border-radius: 14px; min-height: 60px; font-size: 22px; font-weight: 700;
+      transition: background 0.12s, border-color 0.12s, transform 0.06s;
+    }
+    .amount:hover, .key:hover, .platform:hover { border-color: rgba(255, 201, 60, 0.6); }
+    .amount:active, .key:active, .platform:active, .send:active { transform: scale(0.97); }
+    .amount[aria-pressed="true"] { background: rgba(255, 122, 26, 0.18); border-color: var(--fire); color: var(--fire-hot); }
+
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .currencies { display: flex; gap: 6px; flex-wrap: wrap; }
+    .currency { min-height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 16px; font-weight: 700; }
+    .currency[aria-pressed="true"] { border-color: var(--fire); color: var(--fire-hot); background: rgba(255, 122, 26, 0.12); }
+    .keypad { display: none; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+    .keypad.open { display: grid; }
+    .keypad .readout { grid-column: 1 / -1; font-size: 24px; font-weight: 700; padding: 8px 4px; color: var(--fire-hot); }
+
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .email {
+      flex: 1 1 260px; min-height: 60px; border-radius: 14px; border: 1px solid var(--line); background: #050806; padding: 0 16px; font-size: 20px;
+    }
+    .email:focus { outline: 2px solid var(--fire); outline-offset: 1px; }
+    .send { flex: 0 0 auto; padding: 0 26px; background: var(--grad-fire); color: #1a0a00; border: none; }
+    .send[disabled] { opacity: 0.5; cursor: default; }
+    .status { min-height: 24px; margin-top: 10px; font-size: 16px; color: var(--muted); }
+    .status.ok { color: var(--mint); }
+    .status.bad { color: var(--bad); }
+    .fine { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+    .platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .platform { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 10px 16px; text-align: left; text-decoration: none; }
+    .platform .label { display: flex; align-items: center; gap: 10px; }
+    .platform .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+    .platform .note { font-size: 13px; font-weight: 500; color: var(--muted); }
+
+    footer { grid-column: 1 / -1; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--muted); }
+
+    @media (max-width: 720px) {
+      .wrap { grid-template-columns: 1fr; }
+      h1 { font-size: 32px; }
+      .qr-card { display: none; } /* on a phone you're already here */
+      .right > section:last-child { order: -1; } /* and the donate buttons come first */
+    }
+
+    /* In-world panel: a fixed-size page in a BS Browser. Bigger targets, no scrolling. */
+    body.embed { overflow: hidden; min-height: 0; }
+    body.embed .wrap { max-width: none; width: 1200px; height: 760px; padding: 26px 30px; grid-template-columns: 330px 1fr; gap: 22px; }
+    body.embed .close { display: block; }
+    body.embed footer { display: none; }
+    body.embed .qr-card { display: block; }
+    body.embed .card { padding: 16px 20px; }
+    body.embed .wrap { gap: 18px 22px; padding: 20px 30px; }
+    body.embed header img { width: 56px; height: 56px; }
+    body.embed .right { gap: 16px; }
+    body.embed .key { min-height: 52px; }
+    body.embed .keypad .readout { padding: 2px 4px; }
+    .wrap > *, .right > * { min-width: 0; }
+    body.embed .platforms { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    body.embed .platform { font-size: 17px; padding: 8px 12px; min-height: 64px; }
+    body.embed .platform .note { font-size: 12px; }
+  </style>
+  <script>
+    // Opened as a space in Altspace, this page is the space itself, so the web page part is hidden.
+    // (In the donate panel's in-world browser there's no BS, so the page shows as normal.)
+    (function () {
+      var hide = function () { document.documentElement.classList.add('in-space'); };
+      if (window.isBanter || window.BS) hide();
+      window.addEventListener('bs-loaded', hide);
+    })();
+  </script>
+  <style>.in-space .wrap { display: none !important; }</style>
+    <!-- Analytics & Privacy Consent -->
+    <script src="https://firer.at/scripts/consent.js" defer></script>
+    <script type="text/plain" data-src="https://www.googletagmanager.com/gtag/js?id=G-HSMS8JERQ2"
+    data-category="analytics" data-service="Google Analytics" ></script>
+    <script type="text/plain" data-category="analytics" data-service="Google Analytics" >
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date()); gtag('config', 'G-HSMS8JERQ2'); </script>
+    <!-- Analytics & Privacy Consent END -->
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="https://firer.at/files/FireRat-DALLE-Tv2.png" alt="" />
+      <div>
+        <h1 id="headline"><span class="hot">Support</span> FireRat</h1>
+        <p class="blurb" id="blurb"></p>
+      </div>
+      <button class="close" id="close" aria-label="Close">✕</button>
+    </header>
+
+    <section class="card qr-card" aria-label="Scan to donate">
+      <h2>Scan with your phone</h2>
+      <p class="hint">It works through a Quest lens too.</p>
+      <img class="qr" id="qr" src="qr.png" alt="QR code for the tip page" />
+      <div class="short" id="short"></div>
+    </section>
+
+    <div class="right">
+      <section class="card" aria-labelledby="send-title">
+        <div class="card-head">
+          <h2 id="send-title">Send the links to my email</h2>
+          <div class="currencies" id="currencies" aria-label="Currency"></div>
+        </div>
+        <p class="hint">Pick an amount and finish later on your phone. You'll get one email with the links, nothing else.</p>
+        <div class="amounts" id="amounts"></div>
+        <div class="keypad" id="keypad"></div>
+        <form id="form" autocomplete="on" style="margin-top:14px">
+          <div class="row">
+            <input class="email" id="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@example.com" aria-label="Your email" required />
+            <button class="send" id="send" type="submit">Send</button>
+          </div>
+          <input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="status" id="status" role="status"></div>
+          <p class="fine">Your address is only used to send this one email, and is never saved or shared. A scrambled fingerprint of it is kept for a day so it can't be sent to again.</p>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="open-title">
+        <h2 id="open-title">Donate right here</h2>
+        <div class="platforms" id="platforms"></div>
+      </section>
+    </div>
+
+    <footer>
+      <a href="https://firer.at/">firer.at</a>
+    </footer>
+  </div>
+
+  <script>
+  (() => {
+    const params = new URLSearchParams(location.search);
+    const embed = params.has('embed');
+    if (embed) document.body.classList.add('embed');
+    const loadedAt = Date.now();
+    const $ = (id) => document.getElementById(id);
+
+    // Messages to the space that opened this page in a BS Browser (window.O appears once the page starts loading).
+    const toSpace = (message, tries = 30) => {
+      if (window.O && typeof window.O.sendMessage === 'function') {
+        window.O.sendMessage('app', JSON.stringify({ from: 'donate-panel', ...message }));
+        return true;
+      }
+      if (tries > 0) setTimeout(() => toSpace(message, tries - 1), 100);
+      return false;
+    };
+    const inWorld = () => !!(window.O && typeof window.O.sendMessage === 'function');
+
+    let config = null;
+    let amount = null;
+    let currency = null; // one of config.currencies
+    let custom = null;   // an amount from the number pad
+
+    const money = (n) => `${currency.symbol}${n}`;
+    const linkFor = (p) => (p.amountUrl && amount ? p.amountUrl.replace('{amount}', amount).replace('{currency}', currency.code) : p.url);
+
+    const buildCurrencies = () => {
+      const box = $('currencies');
+      for (const c of config.currencies) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'currency'; b.dataset.code = c.code; b.textContent = c.code;
+        b.addEventListener('click', () => setCurrency(c));
+        box.appendChild(b);
+      }
+    };
+    const setCurrency = (c) => {
+      currency = c;
+      document.querySelectorAll('.currency').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.code === c.code)));
+      document.querySelectorAll('.amount[data-value]').forEach((b) => { b.textContent = money(b.dataset.value); });
+      const other = $('other');
+      if (other) other.textContent = custom ? money(custom) : 'Other';
+      if (window.showReadout) window.showReadout();
+      if (config && amount !== undefined) setAmount(amount);
+    };
+
+    const setAmount = (n) => {
+      amount = n;
+      document.querySelectorAll('.amount').forEach((b) => b.setAttribute('aria-pressed', String(b.id === 'other' ? (custom !== null && custom === n) : Number(b.dataset.value) === n)));
+      document.querySelectorAll('.platform').forEach((a) => { a.href = linkFor(config.platforms[a.dataset.index]); });
+    };
+
+    const buildAmounts = () => {
+      const box = $('amounts');
+      for (const n of config.amounts) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'amount'; b.dataset.value = n; b.textContent = money(n);
+        b.addEventListener('click', () => { $('keypad').classList.remove('open'); custom = null; $('other').textContent = 'Other'; setAmount(n); });
+        box.appendChild(b);
+      }
+      const other = document.createElement('button');
+      other.type = 'button'; other.className = 'amount'; other.id = 'other'; other.textContent = 'Other';
+      other.addEventListener('click', () => $('keypad').classList.toggle('open'));
+      box.appendChild(other);
+
+      // A number pad, so a custom amount needs no VR keyboard.
+      const pad = $('keypad');
+      const readout = document.createElement('div');
+      readout.className = 'readout';
+      let typed = '';
+      const show = () => { readout.textContent = typed ? money(typed) : `${money('…')} (${config.minAmount}–${config.maxAmount})`; };
+      window.showReadout = show;
+      pad.appendChild(readout);
+      for (const k of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '⌫', 'OK']) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'key';
+        if (k === '⌫') {
+          b.setAttribute('aria-label', 'Delete');
+          b.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="vertical-align:middle"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7 6-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+        } else b.textContent = k;
+        b.addEventListener('click', () => {
+          if (k === '⌫') typed = typed.slice(0, -1);
+          else if (k === 'OK') {
+            const n = parseInt(typed, 10);
+            if (n >= config.minAmount && n <= config.maxAmount) {
+              custom = n;
+              other.textContent = money(n);
+              setAmount(n);
+              pad.classList.remove('open');
+              return;
+            }
+          } else if (typed.length < String(config.maxAmount).length) typed = (typed + k).replace(/^0+/, '');
+          show();
+        });
+        pad.appendChild(b);
+      }
+      show();
+    };
+
+    const buildPlatforms = () => {
+      const box = $('platforms');
+      config.platforms.forEach((p, i) => {
+        const a = document.createElement('a');
+        a.className = 'platform'; a.dataset.index = i; a.href = p.url;
+        a.innerHTML = '<span class="label"><span class="dot"></span><span class="name"></span></span><span class="note"></span>';
+        a.querySelector('.dot').style.background = p.color || 'var(--fire)';
+        a.querySelector('.name').textContent = p.label;
+        a.querySelector('.note').textContent = p.note || '';
+        if (!embed) { a.target = '_blank'; a.rel = 'noopener'; }
+        a.addEventListener('click', (e) => {
+          // In a world, new windows are blocked and the panel is small: ask the space to open the app's browser.
+          if (embed && inWorld()) { e.preventDefault(); toSpace({ action: 'open', url: a.href }); }
+        });
+        box.appendChild(a);
+      });
+    };
+
+    // When the email server (Netlify) is down, everything else on this page still works: say so plainly.
+    const EMAIL_DOWN = 'Sorry, the email service is down right now, so nothing was sent. The donate buttons still work, '
+      + 'or scan the QR code with your phone. You can also try the email again later.';
+    const status = (text, kind = '') => { const s = $('status'); s.textContent = text; s.className = 'status ' + kind; };
+
+    $('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = $('email').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status('That email address doesn\'t look right.', 'bad'); return; }
+      $('send').disabled = true;
+      status('Sending…');
+      try {
+        // The page may be a copy on another site (firer.at/donate/), so it posts to the API named in config.json. The
+        // local dev server (plain http, also over the LAN for the headset) runs the API itself.
+        const local = location.protocol === 'http:';
+        const api = (!local && config && config.apiUrl) || '/api/send-link';
+        // Give up after a while rather than leave "Sending…" up forever when the server doesn't answer.
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 15000);
+        let res;
+        try {
+          res = await fetch(api, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, amount, currency: currency.code, website: $('website').value, elapsed: Date.now() - loadedAt }),
+            signal: ctrl.signal,
+          });
+        } finally {
+          clearTimeout(timer);
+        }
+        const data = await res.json().catch(() => null);
+        if (res.ok && data) {
+          status(data.message || 'Sent! Check your inbox (and spam folder).', 'ok');
+          $('email').value = '';
+          toSpace({ action: 'sent' });
+        } else if (data && data.error && res.status < 500) status(data.error, 'bad');
+        else status(EMAIL_DOWN, 'bad'); // the server or its email is down (or answered with something that isn't ours)
+      } catch (err) {
+        status(EMAIL_DOWN, 'bad'); // couldn't reach the server at all, or it took too long
+      } finally {
+        setTimeout(() => { $('send').disabled = false; }, 2500);
+      }
+    });
+
+    $('close').addEventListener('click', () => toSpace({ action: 'close' }));
+
+    fetch('config.json').then((r) => r.json()).then((c) => {
+      config = c;
+      $('blurb').textContent = c.blurb || '';
+      $('short').textContent = c.shortUrl || '';
+      document.title = c.headline || document.title;
+      currency = c.currencies[0];
+      buildCurrencies();
+      buildAmounts();
+      setCurrency(currency);
+      buildPlatforms();
+      setAmount(c.defaultAmount ?? null);
+      // From firer.at/tip links in the donate emails: ?amount=10&currency=USD picks them.
+      const wantCurrency = c.currencies.find((x) => x.code === (params.get('currency') || '').toUpperCase());
+      if (wantCurrency) setCurrency(wantCurrency);
+      const wantAmount = parseInt(params.get('amount') || '', 10);
+      if (wantAmount >= c.minAmount && wantAmount <= c.maxAmount) {
+        if (!c.amounts.includes(wantAmount)) { custom = wantAmount; $('other').textContent = money(wantAmount); }
+        setAmount(wantAmount);
+      }
+      toSpace({ action: 'ready' });
+    });
+  })();
+  </script>
+
+  <!-- snippet section -->
+  <bs-snippet name="tip" title="Donate Panel"
+    description="A tip kiosk, wall sign or jar with a QR code; click it for a donate panel. style: kiosk, sign or jar. auto works the setting out from the style."
+    script="snippet.js"
+    style="kiosk"
+    position="0 0 2.5"
+    yaw="0"
+    scale="1"
+    accent="#ff7a1a"
+    qr="true"
+    title-text="Support FireRat"
+    subtitle-text="auto"
+    short-url="firer.at/tip"
+    text-scale="1"
+    panel-offset="auto"
+    panel-scale="1">
+    <bs-gizmo type="position" attribute="position"/>
+  </bs-snippet>
+  <bs-snippet name="tip" title="Donate Panel" script="snippet.js" style="sign" position="-2.2 1.5 3.4" yaw="0">
+    <bs-gizmo type="position" attribute="position"/>
+  </bs-snippet>
+  <bs-snippet name="tip" title="Donate Panel" script="snippet.js" style="jar" position="2.2 0.8 2.5" yaw="0">
+    <bs-gizmo type="position" attribute="position"/>
+  </bs-snippet>
+  <!-- end snippet section -->
+  <script>
+    // The example space: a sky, a floor, a wall for the sign and a table for the jar. Only runs in a space.
+    async function createSpace() {
+      const add = async (name, pos, shape, color, collider) => {
+        const obj = await new BS.GameObject({ name, localPosition: new BS.Vector3(...pos) }).Async();
+        await obj.AddComponent(shape);
+        await obj.AddComponent(new BS.Material({ shaderName: "Unlit/Diffuse", color: new BS.Vector4(...color, 1) }));
+        if (collider) await obj.AddComponent(new BS.BoxCollider({ isTrigger: false, center: new BS.Vector3(0, 0, 0), size: new BS.Vector3(...collider) }));
+        return obj;
+      };
+      const sky = await new BS.GameObject({ name: "Sky" }).Async();
+      await sky.AddComponent(new BS.Sphere({ radius: 300 }));
+      await sky.AddComponent(new BS.InvertedMesh()); // faces inwards, so it shows from inside
+      await sky.AddComponent(new BS.Material({ shaderName: "Unlit/Diffuse", texture: "https://drop.firer.at/Assets/skybox-4k-zc.jpg", color: new BS.Vector4(1, 1, 1, 1) }));
+
+      await add("Floor", [0, -0.05, 0], new BS.Box({ width: 30, height: 0.1, depth: 30 }), [0.18, 0.2, 0.19], [30, 0.1, 30]);
+      await add("Wall", [-2.2, 1.5, 3.45], new BS.Box({ width: 2.4, height: 3, depth: 0.1 }), [0.3, 0.27, 0.24], [2.4, 3, 0.1]);
+      await add("Table", [2.2, 0.4, 2.5], new BS.Box({ width: 0.8, height: 0.8, depth: 0.6 }), [0.35, 0.22, 0.12], [0.8, 0.8, 0.6]);
+    }
+    window.addEventListener("bs-loaded", () => { createSpace(); });
+  </script>
+</body>
+</html>

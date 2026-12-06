@@ -1,0 +1,57 @@
+{
+  "name": "FireRat",
+  "headline": "Support FireRat",
+  "blurb": "I make free tools, games and worlds for Altspace. If you enjoy them, a tip keeps them coming.",
+  "shortUrl": "firer.at/tip",
+  "tipUrl": "https://firer.at/tip",
+  "apiUrl": "https://donate.firer.at/api/send-link",
+  "currencies": [
+    { "code": "AUD", "symbol": "A$" },
+    { "code": "USD", "symbol": "US$" },
+    { "code": "EUR", "symbol": "€" },
+    { "code": "GBP", "symbol": "£" },
+    { "code": "CAD", "symbol": "C$" }
+  ],
+  "amounts": [3, 5, 10, 20],
+  "defaultAmount": 5,
+  "minAmount": 1,
+  "maxAmount": 500,
+  "platforms": [
+    {
+      "id": "kofi",
+      "label": "Ko-fi",
+      "note": "One-off tip, card or PayPal, no account needed",
+      "url": "https://ko-fi.com/FireRat666",
+      "color": "#ff5e5b"
+    },
+    {
+      "id": "paypal",
+      "label": "PayPal",
+      "note": "Opens with your amount filled in",
+      "url": "https://paypal.me/FireRat666",
+      "amountUrl": "https://paypal.me/FireRat666/{amount}{currency}",
+      "color": "#ffc439"
+    },
+    {
+      "id": "bmc",
+      "label": "Buy Me a Coffee",
+      "note": "One-off coffee",
+      "url": "https://buymeacoffee.com/firerat",
+      "color": "#ffdd00"
+    },
+    {
+      "id": "patreon",
+      "label": "Patreon",
+      "note": "Monthly support",
+      "url": "https://www.patreon.com/c/FireRat",
+      "color": "#f96854"
+    },
+    {
+      "id": "liberapay",
+      "label": "Liberapay",
+      "note": "Recurring, non-profit, low fees",
+      "url": "https://liberapay.com/FireRat/donate",
+      "color": "#f6c915"
+    }
+  ]
+}
