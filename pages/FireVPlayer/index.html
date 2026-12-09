@@ -126,6 +126,7 @@
 				<a href="#reference" class="buttonss">9. Every setting</a>
 				<a href="#developers" class="buttonss">10. Developers</a>
 				<a href="#help" class="buttonss">Help, it's not working</a>
+				<button type="button" class="fold-toggle" data-fold-toggle>Expand all</button>
 			</div>
 
 			<main class="guide">
@@ -341,9 +342,16 @@
 					</div>
 				</section>
 
+				<div class="fold-hint">
+					<p><strong>That's all you need to get started.</strong> The rest of the guide is below: click a section to open it.</p>
+					<button type="button" class="fold-toggle" data-fold-toggle>Expand all</button>
+				</div>
+
 				<!-- 4. More screens -->
-				<section id="screens">
-					<h2>4. Show the video on more screens</h2>
+				<section id="screens" class="fold-section">
+					<details class="fold">
+						<summary><span class="fold-title"><h2>4. Show the video on more screens</h2><span class="fold-sub">Second screens, curved screens and camera screens.</span></span></summary>
+						<div class="fold-body">
 					<p class="lead">You can show what the player is playing on any number of extra surfaces in your world: a second screen at the back of the room, a curved screen, even a sphere. In Unity, follow the steps below. Without Unity, <a href="#screens-html">add them in your world's HTML</a>.</p>
 
 					<h3>Second screens in Unity (the easy way)</h3>
@@ -443,11 +451,15 @@ const MY_SCREENS = [
 						<li><strong>Set it up for you:</strong> with <code>FireVPlayerSecondScreen.cs</code> installed, select the prefab and choose <span class="menu">GameObject &rsaquo; Fire-V-Player &rsaquo; Fit Camera Screen to Player</span>. That moves the prefab to where the screen is and sizes its cameras.</li>
 						<li><strong>Before you build:</strong> turn off any placeholder screen in the prefab. It sits where the video is and flickers with it.</li>
 					</ul>
+					</div>
+					</details>
 				</section>
 
 				<!-- 5. Settings -->
-				<section id="settings">
-					<h2>5. The settings you'll actually use</h2>
+				<section id="settings" class="fold-section">
+					<details class="fold">
+						<summary><span class="fold-title"><h2>5. The settings you'll actually use</h2><span class="fold-sub">The settings most worlds change, extra rows of buttons, rooms, and how long a playlist is kept.</span></span></summary>
+						<div class="fold-body">
 					<p>In Unity these are in the Snippet's Inspector. On the website they're the values in quotes in the pasted code. You can leave everything else as it is.</p>
 					<table>
 						<thead><tr><th>Setting</th><th>What it does</th><th>Example</th></tr></thead>
@@ -537,11 +549,15 @@ playlist-panel-2-rotation="0 90 0"</code></pre>
 						<li><strong>When it starts working:</strong> a new or changed value counts from the visit after the one that brings it.</li>
 						<li><strong><code>shared:</code> rooms</strong> use the value from the last world someone joined from.</li>
 					</ul>
+					</div>
+					</details>
 				</section>
 
 				<!-- 6. Using it -->
-				<section id="using">
-					<h2>6. Using it in your world</h2>
+				<section id="using" class="fold-section">
+					<details class="fold">
+						<summary><span class="fold-title"><h2>6. Using it in your world</h2><span class="fold-sub">The buttons, the playlist panel, hand controls, saved lists, who's in charge, and karaoke.</span></span></summary>
+						<div class="fold-body">
 					<h3>The buttons under the screen</h3>
 					<p>From left to right:</p>
 					<div class="button-row">
@@ -709,11 +725,15 @@ playlist-panel-2-rotation="0 90 0"</code></pre>
 					<div class="callout info">
 						<p><strong>World owners and moderators</strong> can switch between playlist and karaoke without uploading the world again. See <a href="#admins">Space admins</a>.</p>
 					</div>
+					</div>
+					</details>
 				</section>
 
 				<!-- 7. What it can play -->
-				<section id="links">
-					<h2>7. What it can play</h2>
+				<section id="links" class="fold-section">
+					<details class="fold">
+						<summary><span class="fold-title"><h2>7. What it can play</h2><span class="fold-sub">YouTube, Twitch, Tubi, NASA+, internet radio, video files, streams and playlists of links.</span></span></summary>
+						<div class="fold-body">
 					<p class="lead">Search, and <strong>Add by link</strong>, take far more than YouTube. Paste a link and it shows as a single result to add or play.</p>
 
 					<h3>Search sources</h3>
@@ -887,11 +907,15 @@ https://archive.org/details/Popeye_forPresident</code></pre>
 						<li><strong>First load:</strong> a list with many YouTube links takes a while to load the first time, as each one is looked up.</li>
 						<li><strong>Refused:</strong> links to the server's own network (<code>localhost</code>, private addresses).</li>
 					</ul>
+					</div>
+					</details>
 				</section>
 
 				<!-- 8. Space admins -->
-				<section id="admins">
-					<h2>8. Space admin tools</h2>
+				<section id="admins" class="fold-section">
+					<details class="fold">
+						<summary><span class="fold-title"><h2>8. Space admin tools</h2><span class="fold-sub">Switching between playlist and karaoke, Admin Take Over, and the blacklist.</span></span></summary>
+						<div class="fold-body">
 					<p class="lead">At the bottom of the panel's <strong>&#9776;</strong> (More) view, the <strong>Space admins only</strong> section has tools for the world's owner, an Owner or Moderator of the community hosting it, or a SideQuest admin.</p>
 					<p>Everyone sees these buttons, because the client can't always tell who is a space admin, but they only work for space admins. When someone else presses one, nothing changes and the panel says so after a few seconds.</p>
 
@@ -924,11 +948,15 @@ https://archive.org/details/Popeye_forPresident</code></pre>
 						<li><strong>They aren't told why:</strong> the player just looks frozen to them.</li>
 						<li><strong>Matched by user ID:</strong> it's their Banter user ID, not their name, so someone else with the same name isn't affected.</li>
 					</ul>
+					</div>
+					</details>
 				</section>
 
 				<!-- 9. Every setting -->
-				<section id="reference">
-					<h2>9. Every setting</h2>
+				<section id="reference" class="fold-section">
+					<details class="fold">
+						<summary><span class="fold-title"><h2>9. Every setting</h2><span class="fold-sub">Tables of every setting, what it does, and its default.</span></span></summary>
+						<div class="fold-body">
 					<p class="lead">Every setting is optional. They're the same for snippets and Banter script tags. See <a href="#settings">How snippet settings work</a> for the few differences.</p>
 
 					<h3>Core</h3>
@@ -1060,11 +1088,15 @@ https://archive.org/details/Popeye_forPresident</code></pre>
 							<tr><td><code>one-for-each-instance</code></td><td>A separate player for each person, even with the same room ID.</td><td><code>false</code></td></tr>
 						</tbody>
 					</table>
+					</div>
+					</details>
 				</section>
 
 				<!-- 10. Developers -->
-				<section id="developers">
-					<h2>10. For developers</h2>
+				<section id="developers" class="fold-section">
+					<details class="fold">
+						<summary><span class="fold-title"><h2>10. For developers</h2><span class="fold-sub">Controlling the volume from your own scripts, and running your own server.</span></span></summary>
+						<div class="fold-body">
 					<p>Once the player has started, your own page scripts can control the volume through <code>window.videoPlayerCore</code>:</p>
 <pre><code>// Set the volume to 50%
 window.videoPlayerCore.setAbsoluteVolume(50);
@@ -1073,6 +1105,8 @@ window.videoPlayerCore.setAbsoluteVolume(50);
 window.videoPlayerCore.setVolumeIncrement(10);
 window.videoPlayerCore.setVolumeIncrement(-15);</code></pre>
 					<p>Want to run your own player server? See <a href="https://github.com/FireRat666/Fire-V-Player/blob/master/DEPLOYMENT.md" target="_blank" rel="noopener">DEPLOYMENT.md on GitHub</a>.</p>
+					</div>
+					</details>
 				</section>
 
 				<!-- Help -->
@@ -1188,6 +1222,48 @@ window.videoPlayerCore.setVolumeIncrement(-15);</code></pre>
 				<p>&copy; <span id="year"></span> FireR.at. All Rights Reserved.</p>
 				<script>
 					document.getElementById('year').textContent = new Date().getFullYear();
+
+					// Folded sections: a link to a section, or to anything inside one, opens it first, so
+					// links from the contents, from inside the page and from other sites all still land.
+					const folds = Array.from(document.querySelectorAll('details.fold'));
+					const toggles = document.querySelectorAll('[data-fold-toggle]');
+					const syncToggles = () => {
+						const allOpen = folds.every(d => d.open);
+						toggles.forEach(b => { b.textContent = allOpen ? 'Collapse all' : 'Expand all'; });
+					};
+					const openFor = (hash) => {
+						if (!hash || hash.length < 2) return null;
+						let target;
+						try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (err) { return null; }
+						if (!target) return null;
+						const inner = target.querySelector(':scope > details.fold');
+						if (inner) inner.open = true;
+						for (let el = target.parentElement; el; el = el.parentElement) {
+							if (el.tagName === 'DETAILS') el.open = true;
+						}
+						syncToggles();
+						return target;
+					};
+					document.addEventListener('click', (e) => {
+						const link = e.target.closest('a[href^="#"]');
+						if (link) openFor(link.getAttribute('href'));
+					});
+					window.addEventListener('hashchange', () => {
+						const target = openFor(location.hash);
+						if (target) target.scrollIntoView();
+					});
+					if (location.hash) {
+						const target = openFor(location.hash);
+						if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
+					}
+					toggles.forEach(btn => btn.addEventListener('click', () => {
+						const open = !folds.every(d => d.open);
+						folds.forEach(d => { d.open = open; });
+						syncToggles();
+					}));
+					folds.forEach(d => d.addEventListener('toggle', syncToggles));
+					// Print the whole guide, not just the open parts.
+					window.addEventListener('beforeprint', () => folds.forEach(d => { d.open = true; }));
 
 					// Copy buttons and code blocks.
 					const flash = (el, text) => {
