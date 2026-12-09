@@ -89,7 +89,7 @@
 					<span class="version-badge yellow">Free</span>
 				</div>
 				<h1><span class="text-gradient">Fire-V-Player</span></h1>
-				<p>A video player for your Altspace world that everyone watches together, in sync. Play YouTube, Twitch, Vimeo, Tubi, NASA+, public-domain films, streams and video files. Build a shared playlist, vote on what plays next, or switch to karaoke mode with a singer queue. Adding it takes a few minutes and no coding.</p>
+				<p>A video player for your Altspace world that everyone watches together, in sync. Play YouTube, Twitch, Vimeo, Tubi, NASA+, public-domain films, internet radio, streams and video files. Build a shared playlist, vote on what plays next, or switch to karaoke mode with a singer queue. Adding it takes a few minutes and no coding.</p>
 				<div class="hero-actions">
 					<a href="#unity" class="buttonss btn-gradient">Add it in Unity</a>
 					<a href="#website" class="buttonss buttonG">Add it on the website</a>
@@ -209,25 +209,29 @@
   script="https://vidya.firer.at/snippet.js"
   room=""
   karaoke="false"
-  playlist="PLZWiw-xxQ4SPDmADhvme7-pU2bx3s7nKX"
-  playlists=""
+  playlist="PLW6eWcnjkgkqZi69W2upHWHnpsdeDAdbq"
+  playlists="PLZWiw-xxQ4SPDmADhvme7-pU2bx3s7nKX,https://vidya.firer.at/assets/example-playlist.txt,https://www.loc.gov/free-to-use/public-domain-films-from-the-national-film-registry/"
   youtube=""
   volume="10"
   mute="false"
   captions="true"
-  untrusted-links="false"
-  ready-delay="5"
+  untrusted-links="true"
+  mature-links="false"
+  ready-delay="8"
+  playlist-reset-after=""
   hand-controls="true"
   position="0 1.5 2"
   rotation="0 0 0"
   scale="2"
-  resolution="1600"
+  resolution="1280"
   space-screen="auto"
   spatial="true"
   spatial-min-distance="5"
   spatial-max-distance="40"
   audio-3d="true"
   audio-position=""
+  audio-position-left=""
+  audio-position-right=""
   controls-follow-screen="false"
   button-position="0 0.83 2"
   button-rotation=""
@@ -298,6 +302,7 @@
 					<ul>
 						<li><span class="swatch orange"></span><strong>Orange</strong>: the screen, the row of buttons and the playlist panel.</li>
 						<li><span class="swatch pink"></span><strong>Pink</strong>: the Singers button (karaoke mode only), with its own drag handle.</li>
+						<li><strong><a href="#more-buttons">Extra rows of buttons</a></strong> (<code>button-2-position</code> and on), each with its own drag handle, and the extra places the panel opens (<code>playlist-panel-2-position</code>, <code>singer-panel-position</code>) at the panel's real size.</li>
 					</ul>
 					<p>Each outline is <strong>solid</strong> where it's in front of the world and <strong>dotted</strong> where a wall or other mesh hides it, so you can see exactly where the screen meets a wall.</p>
 					<p>The screen and the playlist panel also show <strong>how far the wall behind them is</strong>, in a label that stays the same size however far you zoom, for example <strong>Wall 3.2 cm behind</strong>:</p>
@@ -354,7 +359,7 @@
 					<ul>
 						<li><strong>YouTube and most links:</strong> the video, as on the main screen.</li>
 						<li><strong>Twitch:</strong> the player's own browser.</li>
-						<li><strong>Video files on the world's video player:</strong> the video's own picture, at its own size, from its first frame on.</li>
+						<li><strong>Video files on the world's video player:</strong> the video's own picture, at its own size, from its first frame on. While the main screen has words over the video (Loading, Starting soon, and karaoke's Get ready and 3, 2, 1), second screens show the same words, then switch to the video when it starts.</li>
 					</ul>
 					<p>While the player loads, second screens show the loading picture. Second screens only work in the world, not in Unity's Play mode.</p>
 
@@ -460,7 +465,9 @@ const MY_SCREENS = [
 							<tr><td><code>controls-follow-screen</code></td><td>Tick it and the buttons and panel move and turn with the screen. Their drag handles then won't show where they really go, so use the <a href="#preview">preview script</a>.</td><td><code>false</code></td></tr>
 							<tr><td><code>spatial</code></td><td>Sound gets quieter as you walk away from the screen.</td><td><code>true</code></td></tr>
 						<tr><td><code>audio-3d</code></td><td>Sound comes from the screen's direction (3D). Untick it for 2D sound, the same in both ears.</td><td><code>true</code></td></tr>
-							<tr><td><code>untrusted-links</code></td><td>Also allow video files, streams, VDO.Ninja and screen shares from any site. Off by default because those aren't moderated.</td><td><code>false</code></td></tr>
+							<tr><td><code>untrusted-links</code></td><td>Also allow video files, streams, pictures, VDO.Ninja and screen shares from any site. On in the snippet, so these work straight away. Set it to <code>false</code> to allow only sites that moderate what's on them. It turns on <code>mature-links</code> too.</td><td><code>true</code></td></tr>
+							<tr><td><code>mature-links</code></td><td>Allow titles for adults from Tubi and the Internet Archive, and Bilibili videos. Off by default, but <code>untrusted-links="true"</code> (the snippet's default) turns it on as well. See <a href="#mature">Titles for adults</a>.</td><td><code>false</code></td></tr>
+							<tr><td><code>playlist-reset-after</code></td><td>Once nobody is in the room for this long, the playlist goes back to the snippet's <code>playlist</code>. Handy for worlds where drop-in visitors change it. See <a href="#reset">How long a room remembers its playlist</a>.</td><td><code>24</code> (a day)</td></tr>
 						</tbody>
 					</table>
 					<p>Every other setting is in <a href="#reference">Every setting</a>.</p>
@@ -479,10 +486,30 @@ const MY_SCREENS = [
 								<li>The SDK gives it no drag handle. The <a href="#preview">preview script</a> adds one while karaoke is on.</li>
 								<li>They default to <code>0 0 0</code> rather than empty so Unity shows X, Y and Z boxes instead of one text box.</li>
 							</ul></li>
-						<li><strong><code>controls-follow-screen="true"</code></strong> makes the button, panel and Singers button positions and rotations offsets from the screen, in the screen's own axes. They then move and turn with the screen. For example, <code>button-position="0 -0.67 0"</code> puts the buttons 0.67 m below the screen's centre. Their drag handles then don't show where they really go.</li>
+						<li><strong><code>controls-follow-screen="true"</code></strong> makes the positions and rotations of the buttons (every row), the panel, the panel's extra places and the Singers button offsets from the screen, in the screen's own axes. They then move and turn with the screen. For example, <code>button-position="0 -0.67 0"</code> puts the buttons 0.67 m below the screen's centre. Their drag handles then don't show where they really go.</li>
 						<li><strong>An empty <code>youtube</code></strong> uses the default silent video.</li>
 						<li><strong>Unity reads the snippet section as XML.</strong> Quote every value, close every element, and write <code>&amp;</code> as <code>&amp;amp;</code>.</li>
 					</ul>
+
+					<h3 id="more-buttons">More rows of buttons</h3>
+					<p>You can add more copies of the row of buttons, for example beside a <a href="#screens">second screen</a> or on the other side of the room. Every row does the same as the first: Playlist (or Singers), Reload, Play/Pause for the host, skips, mute and volume. Mute and Play/Pause show the same picture on every row.</p>
+					<p>The snippet doesn't list these settings, so <strong>add them to the snippet in <code>index.html</code> by hand</strong>, next to the other settings:</p>
+<pre><code>button-2-position="4 1 1"
+button-2-rotation="0 90 0"
+button-2-scale="1"</code></pre>
+					<ul>
+						<li><strong>Numbering:</strong> <code>button-2-...</code> is the second row, <code>button-3-...</code> the third, and so on. The numbers must run on without a gap: with no <code>button-3-position</code>, there's no row 3 or anything after it.</li>
+						<li><strong>A row is made while its position is set.</strong> An empty or <code>0 0 0</code> position means no row.</li>
+						<li><strong>Rotation:</strong> empty or <code>0 0 0</code> uses the screen's, as for the first row.</li>
+						<li><strong>Drag handles:</strong> the <a href="#preview">preview script</a> outlines each row and gives it its own drag handle. For the SDK's own blue handle too, add <code>&lt;bs-gizmo type="position" attribute="button-2-position"/&gt;</code> inside the snippet.</li>
+					</ul>
+					<h4>Where an extra row opens the panel</h4>
+					<p>A row's Playlist button opens the panel where the first row's does, unless you give that row a place of its own. <code>playlist-panel-2-position</code> is where the middle of the panel goes for row 2 (<code>playlist-panel-3-position</code> for row 3, and so on), as a world position. <code>playlist-panel-2-rotation</code> turns it there. Empty or <code>0 0 0</code> turns it like the row.</p>
+<pre><code>playlist-panel-2-position="5.5 1.5 1"
+playlist-panel-2-rotation="0 90 0"</code></pre>
+					<p>Pressing that row's button again closes the panel, and the first row's button brings it back beside the screen.</p>
+					<p><strong>Karaoke:</strong> <code>singer-panel-position</code> and <code>singer-panel-rotation</code> do the same for the Singers button, instead of opening the panel just above it. An empty or <code>0 0 0</code> rotation uses the screen's.</p>
+					<p>The preview script outlines these panel places at the panel's real size.</p>
 
 					<h3 id="rooms">Rooms</h3>
 					<p>Everyone in the same room sees the same player and playlist. The room comes from your space and its <code>room</code> setting:</p>
@@ -490,9 +517,26 @@ const MY_SCREENS = [
 						<li><strong>Empty:</strong> each space has its own room.</li>
 						<li><strong>A name</strong> (<code>room="movies"</code>): a room for that name in this space only. Two worlds that happen to pick the same name don't share a playlist, and one world can have several rooms with different names.</li>
 						<li><strong><code>shared:</code> and a name</strong> (<code>room="shared:gothparty"</code>): the same room in every world that uses it, for linking worlds on purpose.</li>
-						<li><strong>A copy of a space</strong> (such as a portal to a quiet copy, with <code>?instance=1</code> on its address) has a room of its own.</li>
+						<li><strong>A private instance</strong> (<span class="menu">Settings &rsaquo; General &rsaquo; Create Private Instance</span>) has a room of its own. It starts with the snippet's <code>playlist</code>, and nothing done in it reaches the world's own room. An event's instance gets its own room too, and a <code>shared:</code> room is split the same way.
+							<ul>
+								<li>The player asks the app which instance it's in before it joins a room. If the app never says (after 15 seconds), it uses the world's room, and <a href="#admins">Admin Take Over</a> is off until you join the space again.</li>
+								<li>Everyone's own saved lists are the same in every instance of the world.</li>
+							</ul></li>
+						<li><strong>Unity's Play mode</strong> gets a room for your project only, so it doesn't mix with other creators testing in Play mode.</li>
 					</ul>
 					<p>Before, a name alone was shared by every world that used it. The first time a space opens its new room, it copies the playlist, lists and settings from the old shared one, once. After that they're separate.</p>
+
+					<h3 id="reset">How long a room remembers its playlist</h3>
+					<p>The server keeps each room's playlist, lists and settings, so whoever comes next finds the playlist as it was left. It keeps them for <strong>a week</strong> after the room last changed, then the next visitor gets the snippet's <code>playlist</code> again.</p>
+					<p>For a world where drop-in visitors change the playlist, a week can be too long. <code>playlist-reset-after</code> makes the room go back to the snippet's playlist once <strong>nobody has been in it</strong> for that long:</p>
+					<ul>
+						<li><strong>How to write it:</strong> hours (<code>24</code> is a day, <code>1.5</code> an hour and a half), or a number with <code>m</code>, <code>h</code> or <code>d</code> after it: <code>90m</code>, <code>12h</code>, <code>1d</code>.</li>
+						<li><strong>It counts from when the last person left</strong>, so a room that's in use is never reset.</li>
+						<li><strong>What resets:</strong> the room starts fresh, with the snippet's playlist and mode, nobody waiting, and the first person to arrive is the host. The room's <a href="#lists">saved lists</a> stay.</li>
+						<li><strong>Limits:</strong> at least 6 minutes. Empty, or more than a week, keeps the server's week.</li>
+						<li><strong>When it starts working:</strong> a new or changed value counts from the visit after the one that brings it.</li>
+						<li><strong><code>shared:</code> rooms</strong> use the value from the last world someone joined from.</li>
+					</ul>
 				</section>
 
 				<!-- 6. Using it -->
@@ -510,11 +554,12 @@ const MY_SCREENS = [
 					</div>
 
 					<p>The row also has <strong>Reload</strong> (just after Playlist; reloads your screen only, see below) and, for the host only, <strong>Play/Pause</strong> (just before the skip buttons). Turn them off with <code>reload-button="false"</code> and <code>play-pause-button="false"</code>.</p>
+					<p>Want the same buttons somewhere else too, such as by a second screen? See <a href="#more-buttons">More rows of buttons</a>.</p>
 
 					<h3>The playlist panel</h3>
 					<p>Press <strong>Playlist</strong> to open the panel next to the screen. Its buttons use symbols where they can, so they read in any language. <strong>&#9432;</strong> (Info) has a list of what each one means.</p>
 					<ul>
-						<li><strong>Top row:</strong> the host's name with <strong>&#9819;</strong> and a padlock showing <a href="#host">who controls the player</a>, <strong>&#9432;</strong> Info, <strong>&#9776;</strong> More, and <strong>&#10005;</strong> to close.</li>
+						<li><strong>Top row:</strong> the host's name with <strong>&#9819;</strong> and a padlock showing <a href="#host">who controls the player</a> (press it to open <strong>&#9776;</strong>), <strong>&#9432;</strong> Info, <strong>&#9776;</strong> More, and <strong>&#10005;</strong> to close. While Info or More is open, its name shows big at the top (<strong>HOW TO USE IT</strong> or <strong>SETTINGS</strong>) and a coloured <strong>&#8617; Back</strong> button takes its button's place.</li>
 						<li><strong>Playback:</strong> previous, skip back and forward, pause and play, next, and the brown <strong>&#8635;</strong> Reload. On the right, your own volume down, volume up and mute.</li>
 						<li><strong>&#9835; Playlist:</strong> play, reorder and remove videos, or vote on them when voting is on.</li>
 						<li><strong>&#9776; Lists:</strong> saved playlists (see <a href="#lists">Saved lists</a>).</li>
@@ -525,7 +570,8 @@ const MY_SCREENS = [
 							</ul></li>
 						<li><strong>&#9742; Phone</strong> (beside the search box): send a link or search from your phone. Scan the QR code, or open <code>vidya.firer.at/paste</code> and type the 6-letter code. It lands in your own search box in the world, and you still press Add. A code works for 10 minutes, only for you.</li>
 					</ul>
-					<p>The panel gets the latest playlist from the server every time it opens (<strong>&#9776; &rsaquo; Refresh List</strong> does it again).</p>
+					<p>The panel gets the latest playlist from the server every time it opens (<strong>&#9776; &rsaquo; Refresh List</strong> does it again). It always opens on the playlist, so the Search tab is easy to find, with two exceptions: a link or search sent from your phone while it's closed opens it on Search, and switching between playlist and karaoke keeps Info or More open if one was.</p>
+					<p><strong>&#9432; Info</strong> explains how to use it and what each button means. It also has the setup guide for adding the player to your own world: a QR code to scan with your phone, and the short link <code>firer.at/fvp</code>.</p>
 
 					<h4>Moving round a long playlist</h4>
 					<ul>
@@ -540,8 +586,9 @@ const MY_SCREENS = [
 					<ul>
 						<li><strong>Carry it:</strong> in VR, grab the pill under the panel and carry it. It stays upright and stays where you let go. Only your own panel moves.</li>
 						<li><strong>Hand Playlist button:</strong> opens the panel in front of you.</li>
-						<li><strong>Karaoke Singers button:</strong> opens it just above that button.</li>
+						<li><strong>Karaoke Singers button:</strong> opens it just above that button, or at <code>singer-panel-position</code> when that's set.</li>
 						<li><strong>Playlist button by the screen:</strong> puts it back beside the screen.</li>
+						<li><strong>Playlist button on an <a href="#more-buttons">extra row</a>:</strong> opens it at that row's own place when it has one (<code>playlist-panel-2-position</code> and on).</li>
 					</ul>
 
 					<h4>More (&#9776;)</h4>
@@ -553,14 +600,14 @@ const MY_SCREENS = [
 							<ul>
 								<li><strong>Reload Video</strong>, and skip back and forward.</li>
 								<li><strong>Auto Sync.</strong></li>
-								<li><strong>CC:</strong> captions on or off for you.</li>
+								<li><strong>CC:</strong> captions on or off for you, for this visit. Each visit starts with the snippet's <code>captions</code>.</li>
 								<li><strong>Refresh List.</strong></li>
 								<li><strong>Resolution:</strong> steps your screen through 1280&times;720, 1600&times;900, 1920&times;1080 and 2560&times;1440 (2K), and on PC also 3840&times;2160 (4K), then back to the snippet's setting. Quest stops at 2K. Higher is sharper, mostly for 4K and 360 videos, but costs more to draw.</li>
 								<li><strong>Sound:</strong> 3D (from the screen's direction) or 2D (the same in both ears), and <strong>Fade</strong>: whether your sound gets quieter as you walk away.</li>
 								<li><strong>Hand</strong> controls, when the snippet has them (see below).</li>
 							</ul>
-							These are remembered on your device.</li>
-						<li><strong>Look &amp; language:</strong> the panel's <strong>Language</strong> (English, Fran&ccedil;ais, Deutsch, Espa&ntilde;ol or Portugu&ecirc;s), <strong>Theme</strong> (dark or light) and <strong>Accent</strong> colour. Just for your own panel.</li>
+							These are remembered on your device (except CC).</li>
+						<li><strong>Look &amp; language:</strong> the panel's <strong>Language</strong> (English, &#26085;&#26412;&#35486; Japanese, &#31616;&#20307;&#20013;&#25991; Simplified Chinese, Fran&ccedil;ais, Deutsch, Espa&ntilde;ol or Portugu&ecirc;s), <strong>Theme</strong> (dark or light) and <strong>Accent</strong> colour. Just for your own panel. It starts in your device's language when it's one of these.</li>
 						<li><strong>Add by link:</strong> a video (YouTube, Twitch, Vimeo or any link from <a href="#links">What it can play</a>), or a YouTube playlist or list of links. <strong>Add</strong> adds a video, and asks what to do with a playlist.</li>
 						<li><strong>Space admins only:</strong> Admin Take Over and the playlist / karaoke switch (see <a href="#admins">Space admins</a>).</li>
 					</ul>
@@ -582,6 +629,14 @@ const MY_SCREENS = [
 
 					<h3>Reloading your screen</h3>
 					<p>When a video or stream freezes or won't load for you, press <strong>Reload</strong> to rebuild your own screen. It's the circular arrow under the screen and on the hand controls, the panel's brown <strong>&#8635;</strong>, or <strong>&#9776; &rsaquo; Reload Video</strong>. The video starts again at the same point as everyone else's, as when someone joins late. Nobody else's screen changes, so the host doesn't need to switch videos back and forth to fix it for you. In karaoke it's in <strong>&#9776;</strong> and on the hand controls.</p>
+
+					<h3 id="log">When something goes wrong</h3>
+					<p>When the player has to do something you'd want to know about, it says so at the bottom of the panel and on the screen. For example, a video moving from the world's video player to the browser and why, or dropping to a lower quality after it kept stalling.</p>
+					<ul>
+						<li><strong>What the player is doing</strong>, at the end of <strong>&#9432; Info</strong>, shows the player's last 40 log lines, so you can read them without developer tools.</li>
+						<li><strong>Share Log</strong> sends the log to the player's server and gives you a short address, such as <code>vidya.firer.at/log/ABC123</code>. Send that to whoever is helping you. <strong>Open</strong> opens it in your browser.</li>
+						<li>A shared log holds only the player's own lines, not other people's details. It's kept for a week.</li>
+					</ul>
 
 					<h3 id="lists">Saved lists</h3>
 					<p>The panel's <strong>Lists</strong> tab shows the snippet's playlists: the default <code>playlist</code> first, then each one in <code>playlists</code>. <code>playlists</code> is a comma-separated list of YouTube playlists and <a href="#link-lists">playlists of links</a>, up to 10 in all:</p>
@@ -666,15 +721,16 @@ const MY_SCREENS = [
 					<ul>
 						<li><strong>YouTube.</strong></li>
 						<li><strong>Archive Films:</strong> the Internet Archive's public-domain films and TV.</li>
-						<li><strong>Tubi.</strong> Tubi has no public search, so this looks through the titles in Tubi's categories (a couple of thousand).
+						<li><strong>Tubi.</strong> In the panel, Tubi is searched from your own device, as Tubi's site does, so it works wherever Tubi works for you. The first search takes several seconds. If your device can't, the server searches Tubi's categories instead.
 							<ul>
-								<li>The first Tubi search after the server starts takes several seconds. Later ones are instant for six hours.</li>
-								<li>A series in the results adds its first episode. Paste the series link to see every episode.</li>
+								<li>A series in the results has <strong>&#9660; Episodes</strong>, which lists its episodes in the Lists tab, season 1 first (<code>S01:E03 - ...</code>), to add one at a time or all at once.</li>
 							</ul></li>
 						<li><strong>NASA+.</strong></li>
 						<li><strong>ESO:</strong> all of ESO's astronomy videos. <strong>ESO Fulldome</strong> only its fulldome videos, for planetarium domes.</li>
+						<li><strong>Shoutcast</strong>, <strong>Radio Browser</strong>, <strong>SomaFM</strong> and <strong>internet-radio.com:</strong> internet radio stations, by name, genre or (Shoutcast and internet-radio.com) what they're playing. See <a href="#radio">Internet radio</a>.</li>
 						<li><strong>Screen Share</strong> (only with <code>untrusted-links="true"</code>): a screen.sdq.st room code finds that room's screen share.</li>
 					</ul>
+					<p><strong>Browse</strong> (with Shoutcast, internet-radio.com or Tubi picked) opens that site in a browser window beside the panel, to look around as you would on a computer. Press Play on a station, or open a movie, episode or series on Tubi, and a bar offers to add it. The window moves with the panel and closes with it, or with <strong>&#10005; Close Browser</strong>. The site's own player plays in the window too, so pause it there if you only wanted to look.</p>
 
 					<h3>Always allowed</h3>
 					<p>These sites moderate what's on them, so they always work:</p>
@@ -691,6 +747,8 @@ const MY_SCREENS = [
 							<tr><td>NASA+ video</td><td><code>https://plus.nasa.gov/video/&lt;name&gt;/</code></td><td>NASA's own videos. Stays in sync.</td></tr>
 							<tr><td>ESO or ESA/Hubble video</td><td><code>https://www.eso.org/public/videos/eso-jcmw/</code>, <code>https://esahubble.org/videos/dome_iya2009/</code></td><td>Astronomy videos and planetarium shows, free to use with their credit, played from the site's own MP4. Stays in sync. Archive pages (a category or a search) work as lists of up to 100 videos.</td></tr>
 							<tr><td>Library of Congress film</td><td><code>https://www.loc.gov/item/mbrs01836081/</code></td><td>Public-domain films from the Library's own video files. Stays in sync. See below.</td></tr>
+							<tr><td>Radio station from a directory</td><td>Shoutcast, Radio Browser, SomaFM, internet-radio.com, rcast.net, Radio Monte Carlo or OndaCast station links</td><td>Sound only, live. See <a href="#radio">Internet radio</a>.</td></tr>
+							<tr><td>Bilibili video</td><td><code>https://www.bilibili.com/video/&lt;BV id&gt;/</code></td><td>Only with <code>mature-links="true"</code>, as Bilibili's videos have no ratings (see <a href="#mature">Titles for adults</a>). Plays in Bilibili's own player at 360p or 480p, with its comments hidden. Stays in sync. Short <code>b23.tv</code> links don't work: open one and paste the video's own link.</td></tr>
 						</tbody>
 					</table>
 					<p>Tubi categories (<code>https://tubitv.com/category/westerns</code>), Tubi series and NASA+ series (<code>https://plus.nasa.gov/video_series/&lt;name&gt;/</code>) also work as lists in <code>playlist</code>, <code>playlists</code>, <strong>Load Playlist</strong> and list files. You can then browse them from the Lists tab. A category list has its films, not its series.</p>
@@ -703,6 +761,38 @@ const MY_SCREENS = [
 						<li>Coming back to a live video goes to its live point, unless the host has seeked in it since.</li>
 					</ul>
 
+					<h3 id="youtube-native">YouTube on the world's video player</h3>
+					<p>In a snippet, YouTube videos play on the world's own video player instead of in a browser screen. It uses the headset's video hardware, so it plays far more smoothly on Quest, and it also plays videos whose owners don't allow embedding. Sync, seeking, pause and the host's controls work as usual. Set <code>youtube-native="false"</code> to keep YouTube in the browser.</p>
+					<ul>
+						<li><strong>Quality</strong> follows the screen's resolution: 1600 and up gives up to 1080p, 1100 to 1599 (such as the default 1280) up to 720p, 740 to 1099 up to 480p. If a video keeps stalling for you, it drops a quality for you (not below 360p) and carries on where everyone is.</li>
+						<li><strong>It falls back to the browser</strong> for that viewer when it can't play there: live streams, <code>/shorts/</code> links and vertical-only videos, age-restricted videos, and videos that haven't started within 20 seconds. If it fails twice in a row for you, your YouTube videos play in the browser for the rest of the visit. Rejoining, or <strong>Reload</strong>, gives it another go.</li>
+						<li><strong>Captions</strong> show at the bottom of the picture while you have <strong>CC</strong> on.</li>
+						<li><strong>Sound:</strong> like video files, it plays through the world player's own speakers, so <code>audio-position-left</code> and <code>audio-position-right</code> work for it.</li>
+						<li>While the playlist is empty, the default video (<code>youtube</code>) plays there too.</li>
+					</ul>
+
+					<h3 id="mature">Titles for adults (<code>mature-links</code>)</h3>
+					<p>Tubi and the Internet Archive have films for adults among the rest, and neither asks for a viewer's age. Bilibili's videos have no ratings at all. These only play where the snippet has <code>mature-links="true"</code> (or <code>untrusted-links="true"</code>, which allows them too). Otherwise they're left out of searches and lists (a note under the results says how many were hidden), can't be added, and don't play.</p>
+					<ul>
+						<li><strong>Tubi:</strong> by rating. G, PG, PG-13, TV-Y, TV-Y7, TV-G, TV-PG and TV-14 play anywhere. R, NC-17, TV-MA and unrated titles need <code>mature-links</code>. A TV-MA series has all its episodes left out.</li>
+						<li><strong>Bilibili:</strong> every video needs <code>mature-links</code>.</li>
+						<li><strong>Internet Archive:</strong> it has no ratings, so an item needs it when it's outside the curated film and TV collections, when the Archive marks it as adult, or when its title or description use an adult film's words. This catches nearly all of them, but not every one.</li>
+					</ul>
+					<p><strong>The snippet has <code>untrusted-links="true"</code> by default, so it allows these too.</strong> For a family-friendly world, set <code>untrusted-links="false"</code> and leave <code>mature-links="false"</code>.</p>
+					<p>Each viewer's own world must allow them for them to play on their screen, as with <code>untrusted-links</code>.</p>
+
+					<h3 id="radio">Internet radio</h3>
+					<p>Radio stations play as sound only, live: each plays until someone skips, with no pause or seek. The screen shows the station's card, and many stations also show the song that's playing (<strong>&#9834; On air: ...</strong>), which changes when the song does.</p>
+					<ul>
+						<li><strong>Shoutcast:</strong> search it, pick a station with <strong>Browse</strong>, or paste a station's download link (<code>https://directory.shoutcast.com/sbin/tunein-station.m3u?id=&lt;id&gt;</code>, or its <code>.pls</code> or <code>.xspf</code>).</li>
+						<li><strong>Radio Browser:</strong> search it, or paste a station's page (<code>https://www.radio-browser.info/history/&lt;id&gt;</code>).</li>
+						<li><strong>SomaFM:</strong> search its channels (search <code>somafm</code> to see them all), or paste a channel's page (<code>https://somafm.com/groovesalad/</code>).</li>
+						<li><strong>internet-radio.com:</strong> search it (3 letters or more; a genre such as <code>jazz</code> lists that genre), pick a station with <strong>Browse</strong>, or paste a station's page.</li>
+						<li><strong>rcast.net</strong>, <strong>Radio Monte Carlo</strong> and <strong>OndaCast:</strong> paste a station's page.</li>
+						<li><strong>Any other station</strong> (needs <code>untrusted-links="true"</code>): a link to its <code>.pls</code>, <code>.xspf</code> or <code>.m3u</code> playlist, or the stream's own address.</li>
+					</ul>
+					<p>The directory stations above work in any world, without <code>untrusted-links</code>. Many stations only stream over plain <code>http://</code>, which the player can't load: the server tries the station's <code>https://</code> address, and a station that only has http says it can't play.</p>
+
 					<h3>Library of Congress films</h3>
 					<p>These links all work, in search, Load Playlist and list files:</p>
 					<ul>
@@ -714,7 +804,7 @@ const MY_SCREENS = [
 					<p>The public-domain <strong>National Film Registry</strong> films are built in. Their <a href="https://www.loc.gov/free-to-use/public-domain-films-from-the-national-film-registry/" target="_blank" rel="noopener">free-to-use page</a> works as a list of 15 films. Three of its 18 early films have no known video file yet. The films are big (hundreds of MB to a few GB, at 1080p), but they stream, so they start as quickly as any video.</p>
 
 					<h3>Links from any site (needs <code>untrusted-links="true"</code>)</h3>
-					<p>These can come from anywhere and aren't moderated. They only work when the snippet has <code>untrusted-links="true"</code>. Without it, the server won't add them, and a player whose world doesn't allow them shows a notice instead.</p>
+					<p>These can come from anywhere and aren't moderated. They only work when the snippet has <code>untrusted-links="true"</code>, which is the snippet's default. Set it to <code>false</code> to turn them off. Without it, the server won't add them, and a player whose world doesn't allow them shows a notice instead.</p>
 					<table>
 						<thead><tr><th>Link</th><th>Example</th><th>Notes</th></tr></thead>
 						<tbody>
@@ -725,6 +815,9 @@ const MY_SCREENS = [
 							<tr><td>DASH stream</td><td><code>https://.../manifest.mpd</code></td><td>Like HLS. Protected (DRM) streams can't play, and some codecs (HEVC, MPEG-H audio) may not.</td></tr>
 							<tr><td>VRCDN stream</td><td><code>https://stream.vrcdn.live/live/NAME.live.ts</code> or <code>rtspt://stream.vrcdn.live/live/NAME</code></td><td>Plays for everyone, PC and Quest. The <code>rtspt://</code> link is changed to the <code>.live.ts</code> one. Plays until someone skips. Test stream: <code>https://stream.vrcdn.live/live/vrcdn.live.ts</code></td></tr>
 							<tr><td>VDO.Ninja</td><td><code>https://vdo.ninja/?view=&lt;stream id&gt;</code>, or <code>?room=&lt;room&gt;&amp;scene</code></td><td>Shows VDO.Ninja's own page until someone skips. Volume and mute work, but there's no pause or seek. Links that would join a room or send video (<code>?push=</code>, or <code>?room=</code> without <code>scene</code>) aren't accepted.</td></tr>
+							<tr><td>Picture</td><td><code>https://.../picture.jpg</code> (also .jpeg, .png, .gif, .webp, .avif, .bmp, .svg)</td><td>Shown on the screen, fitted to it, until someone skips. No sound or time, so nothing to sync or pause.</td></tr>
+							<tr><td>Radio station</td><td><code>https://.../station.pls</code>, <code>.xspf</code> or <code>.m3u</code>, or the stream's own address</td><td>See <a href="#radio">Internet radio</a>.</td></tr>
+							<tr><td>Bilibili through biliplayer or btv.rspark.cn</td><td><code>https://biliplayer.91vrchat.com/player/?url=https://www.bilibili.com/video/&lt;BV id&gt;</code>, <code>https://btv.rspark.cn/&lt;BV id&gt;</code></td><td>Services that give the video's own MP4, at a higher quality than Bilibili's player. Plays like a video file. Each viewer's device asks the service, so it sees their address.</td></tr>
 							<tr><td>Screen share (screen.sdq.st)</td><td><code>https://screen.sdq.st:8443/?room=&lt;room&gt;</code>, or the room's publish link</td><td>The room's shared screen. Volume, mute and pause work, but there's no seek. It can be added before anyone is sharing: the screen waits and shows the share when it starts, and joins again if the connection drops.</td></tr>
 						</tbody>
 					</table>
@@ -786,6 +879,7 @@ https://archive.org/details/Popeye_forPresident</code></pre>
 						<li>audio files</li>
 						<li>a Library of Congress film</li>
 					</ul>
+					<p><a href="https://vidya.firer.at/assets/showcase-playlist.txt" target="_blank" rel="noopener">showcase-playlist.txt</a> is a list of free videos to show off different kinds of screen: fulldome shows for domes, 360 videos for spheres, 3D films, things on black, and open movies.</p>
 					<p><strong>Limits:</strong></p>
 					<ul>
 						<li><strong>Size:</strong> at most 300 videos (500 for a YouTube playlist), from at most 300 lines, in a file of up to 256 KB.</li>
@@ -818,6 +912,8 @@ https://archive.org/details/Popeye_forPresident</code></pre>
 						<li>It saves the admin's ID as protected space state (the key <code>fire-v-player-admin</code>).</li>
 						<li>The player server trusts the admin's player, as it trusts every player's own user ID. That stops anyone using the normal client, but not a modified one.</li>
 						<li>A room shared on purpose with <code>shared:</code> (see <a href="#rooms">Rooms</a>) is shared by every world that uses it, so an admin of one of them can take control of it for all of them. Otherwise each space has its own room.</li>
+						<li><strong>Private instances:</strong> whoever creates a private instance is a space admin inside it, but not in the world's public instance. So a private instance has <a href="#rooms">a room of its own</a>, and its creator's Admin Take Over only takes control there.</li>
+						<li><strong>Until the app says which instance this is</strong>, Admin Take Over is off and the playlist / karaoke switch can't change the mode for everyone. The panel says why. If the app never says (after 15 seconds), they stay off until you join the space again.</li>
 					</ul>
 
 					<h3>Blacklist</h3>
@@ -854,22 +950,31 @@ https://archive.org/details/Popeye_forPresident</code></pre>
 							<tr><td><code>youtube</code></td><td>A YouTube video to show when nothing is playing.</td><td>A silent video</td></tr>
 							<tr><td><code>volume</code></td><td>Starting volume, <code>0</code> to <code>100</code>.</td><td><code>40</code> (snippet <code>10</code>)</td></tr>
 							<tr><td><code>mute</code></td><td>Start muted.</td><td><code>false</code></td></tr>
-							<tr><td><code>untrusted-links</code></td><td>Also allow links from any site: video files, <code>.m3u8</code> and <code>.mpd</code> streams, VRCDN, VDO.Ninja and screen.sdq.st screen shares. See <a href="#links">What it can play</a>. Each viewer's own world must allow them for them to play on their screen.</td><td><code>false</code></td></tr>
-						<tr><td><code>ready-delay</code></td><td>The longest, in seconds, a new playlist song waits for everyone's screen to load it before it starts. It starts as soon as every screen has it, so a room of PCs hardly waits, and a slow screen (a Quest) doesn't start late and then jump ahead. <code>0</code> starts songs at once. Up to <code>15</code>. Karaoke and live videos don't wait.</td><td><code>5</code></td></tr>
-							<tr><td><code>captions</code></td><td>Whether captions start on. Each viewer can change it with <strong>CC</strong> in &#9776;, remembered on their device.</td><td><code>true</code></td></tr>
+							<tr><td><code>untrusted-links</code></td><td>Also allow links from any site: video files, pictures, <code>.m3u8</code> and <code>.mpd</code> streams, VRCDN, VDO.Ninja, screen.sdq.st screen shares and other radio stations. Turns on <code>mature-links</code> too, as a file from any site has no rating to check. See <a href="#links">What it can play</a>. Each viewer's own world must allow them for them to play on their screen.</td><td><code>false</code> (snippet <code>true</code>)</td></tr>
+							<tr><td><code>mature-links</code></td><td>Allow titles for adults from Tubi (rated R or TV-MA, or not rated) and the Internet Archive, and Bilibili videos. <code>untrusted-links</code> turns it on too, but this can be on without it. See <a href="#mature">Titles for adults</a>. Each viewer's own world must allow them for them to play on their screen.</td><td><code>false</code></td></tr>
+						<tr><td><code>ready-delay</code></td><td>The longest, in seconds, a new song waits for everyone's screen to load it before it starts. It starts 2 seconds after every screen has it, so a room of PCs hardly waits, and a slow screen (a Quest) doesn't start late and then jump ahead.
+								<ul>
+									<li>In karaoke the song says <strong>Get ready</strong> while it waits, then counts down 3, 2, 1.</li>
+									<li><code>0</code> starts playlist songs at once and gives karaoke a plain 3-second countdown.</li>
+									<li>Up to <code>15</code>. Live videos don't wait.</li>
+								</ul></td><td><code>8</code></td></tr>
+							<tr><td><code>playlist-reset-after</code></td><td>How long, once nobody is in the room, changes to the playlist last before it goes back to <code>playlist</code>: hours (<code>24</code>), or a number with <code>m</code>, <code>h</code> or <code>d</code> (<code>90m</code>, <code>1d</code>). At least 6 minutes. See <a href="#reset">How long a room remembers its playlist</a>.</td><td><code>""</code> (a week)</td></tr>
+							<tr><td><code>captions</code></td><td>Whether captions start on. Each viewer can change it with <strong>CC</strong> in &#9776; for their visit. Rejoining starts with this setting again.</td><td><code>true</code></td></tr>
 							<tr><td><code>resolution</code></td><td>Width in pixels of the screen's page, from 640 to 3840. The page is 16:9, so <code>1600</code> is 1600&times;900.
 								<ul>
 									<li>Higher is sharper, and YouTube and Twitch lay out as for a bigger window.</li>
 									<li>Each frame costs more to draw, especially on Quest.</li>
 									<li>The screen stays the same size in the world.</li>
 									<li>Each viewer can pick another in &#9776;.</li>
-								</ul></td><td><code>1600</code></td></tr>
+									<li>For YouTube on the world's video player, it also sets the quality (see <a href="#youtube-native">YouTube on the world's video player</a>).</li>
+								</ul></td><td><code>1600</code> (snippet <code>1280</code>)</td></tr>
 							<tr><td><code>space-screen</code></td><td>Altspace only.
 								<ul>
 									<li><code>auto</code>: the screen draws the space page's own browser, so no second browser is opened. Used when the client can resize the space page within 5 seconds. Otherwise, and for Twitch (which needs clicks), the screen gets its own browser.</li>
 									<li><code>false</code>: always open a browser.</li>
 								</ul></td><td><code>auto</code></td></tr>
-							<tr><td><code>native-screen-size</code></td><td>Size (<code>"width height"</code>, before <code>scale</code>) of the world video player that files play on. Empty matches the browser screen.</td><td><code>""</code> (1 &times; 0.5625)</td></tr>
+							<tr><td><code>native-screen-size</code></td><td>Size (<code>"width height"</code>, before <code>scale</code>) of the world video player that files and YouTube play on. Empty matches the browser screen.</td><td><code>""</code> (1 &times; 0.5625)</td></tr>
+							<tr><td><code>youtube-native</code></td><td>Play YouTube videos on the world's video player instead of the browser screen. See <a href="#youtube-native">YouTube on the world's video player</a>.</td><td><code>true</code> in a snippet, <code>false</code> on a script tag</td></tr>
 							<tr><td><code>screen-debug</code></td><td><code>true</code> shows the page's size, zoom and pixel ratio in a corner of the screen, for checking how it fits on a headset.</td><td><code>false</code></td></tr>
 						</tbody>
 					</table>
@@ -886,7 +991,7 @@ https://archive.org/details/Popeye_forPresident</code></pre>
 							<tr><td><code>spatial-max-distance</code></td><td>With <code>spatial</code>, how far past the start the volume reaches zero.</td><td><code>40</code></td></tr>
 						<tr><td><code>audio-3d</code></td><td><code>true</code>: 3D sound from the direction of the screen (or <code>audio-position</code>). <code>false</code>: 2D sound, the same in both ears. On PC and Quest. Each viewer can pick their own with <strong>Sound</strong> in &#9776;.</td><td><code>true</code></td></tr>
 						<tr><td><code>audio-position</code></td><td>The <code>x y z</code> position the sound comes from, in the same terms as <code>position</code>. Empty: the screen.</td><td>Empty</td></tr>
-						<tr><td><code>audio-position-left</code>, <code>audio-position-right</code></td><td>Separate positions for the left and right speakers of a <strong>video file</strong>, for stereo across a room. YouTube and other links play through one speaker, at <code>audio-position</code>.</td><td>Empty</td></tr>
+						<tr><td><code>audio-position-left</code>, <code>audio-position-right</code></td><td>Separate positions for the left and right speakers of anything on the world's video player (<strong>video files</strong>, and <strong>YouTube</strong> while it plays there), for stereo across a room. Links in the browser play through one speaker, at <code>audio-position</code>.</td><td>Empty</td></tr>
 							<tr><td><code>mip-maps</code></td><td>Mip-map levels for the browser texture, in older Banter clients. The Creator SDK ignores it.</td><td><code>1</code></td></tr>
 						</tbody>
 					</table>
@@ -911,6 +1016,8 @@ https://archive.org/details/Popeye_forPresident</code></pre>
 							<tr><td><code>button-position</code></td><td>Position of the row of buttons.</td><td><code>0 0 0</code></td></tr>
 							<tr><td><code>button-rotation</code></td><td>Rotation of the row of buttons. <code>0 0 0</code> or empty means the screen's rotation. For a true zero on a turned screen, use something like <code>0.001 0 0</code>.</td><td><code>0 0 0</code></td></tr>
 							<tr><td><code>button-scale</code></td><td>Size of the row of buttons.</td><td><code>1 1 1</code></td></tr>
+							<tr><td><code>button-2-position</code>, <code>button-2-rotation</code>, <code>button-2-scale</code> (and <code>button-3-...</code> and on)</td><td>Another copy of the row of buttons, placed like the first. Numbers must run on without a gap. An empty or <code>0 0 0</code> position means no row (and none after it). Add them by hand. See <a href="#more-buttons">More rows of buttons</a>.</td><td>None</td></tr>
+							<tr><td><code>playlist-panel-2-position</code>, <code>playlist-panel-2-rotation</code> (and <code>-3-</code> and on)</td><td>Where row 2's Playlist (or Singers) button opens the panel: its middle, as a world position, and its rotation (empty or <code>0 0 0</code>: the row's). Empty: where the first row's button opens it.</td><td>None</td></tr>
 							<tr><td><code>controls-follow-screen</code></td><td>Snippets: the buttons and panel move and turn with the screen. See <a href="#settings">How snippet settings work</a>.</td><td><code>false</code></td></tr>
 							<tr><td><code>reload-button</code></td><td>Adds a Reload button after Playlist, which reloads only that person's screen.</td><td><code>true</code></td></tr>
 							<tr><td><code>play-pause-button</code></td><td>Adds a Play/Pause button for the host, before the skip buttons.</td><td><code>true</code></td></tr>
@@ -935,6 +1042,7 @@ https://archive.org/details/Popeye_forPresident</code></pre>
 						<tbody>
 							<tr><td><code>singer-button-position</code></td><td>Position of the Singers (Join/Leave Queue) button.</td><td>Below the buttons</td></tr>
 							<tr><td><code>singer-button-rotation</code></td><td>Rotation of the Singers button.</td><td>Tilted back 30&deg;</td></tr>
+							<tr><td><code>singer-panel-position</code>, <code>singer-panel-rotation</code></td><td>Where the Singers button opens the panel: its middle, as a world position, and its rotation (empty or <code>0 0 0</code>: the screen's). Add them by hand.</td><td>Just above the button</td></tr>
 							<tr><td><code>box-trigger-enter-enabled</code></td><td>Start the next singer's song when they walk into the singing area.</td><td><code>false</code></td></tr>
 							<tr><td><code>box-trigger-exit-enabled</code></td><td>Stop the song and remove the singer 5 seconds after their body, head and hands have all left the area.</td><td><code>false</code></td></tr>
 							<tr><td><code>box-trigger-position</code></td><td>Position of the singing area, relative to the row of buttons.</td><td><code>0 0 0</code></td></tr>
@@ -1045,7 +1153,28 @@ window.videoPlayerCore.setVolumeIncrement(-15);</code></pre>
 					<details class="fix">
 						<summary>A video won't play</summary>
 						<div class="fix-body">
-							<p>Some YouTube videos block being played on other sites, or aren't available in some countries. The panel suggests a replacement when it can; otherwise pick a different upload of the same video.</p>
+							<p>Some YouTube videos block being played on other sites, or aren't available in some countries. The panel suggests a replacement when it can; otherwise pick a different upload of the same video. If it freezes for you only, press <strong>Reload</strong> (see <a href="#using">Reloading your screen</a>).</p>
+						</div>
+					</details>
+
+					<details class="fix">
+						<summary>A Tubi or Archive film, or a Bilibili video, won't add</summary>
+						<div class="fix-body">
+							<p>It's probably a title for adults, which your world doesn't allow. Search results say how many were hidden. The world's owner can allow them with <code>mature-links="true"</code>. See <a href="#mature">Titles for adults</a>.</p>
+						</div>
+					</details>
+
+					<details class="fix">
+						<summary>The playlist keeps going back to the default</summary>
+						<div class="fix-body">
+							<p>The snippet probably has <code>playlist-reset-after</code> set, so the playlist goes back to the snippet's once the room has been empty for that long. Clear it to keep changes for a week. See <a href="#reset">How long a room remembers its playlist</a>.</p>
+						</div>
+					</details>
+
+					<details class="fix">
+						<summary>Something odd happened and I want to report it</summary>
+						<div class="fix-body">
+							<p>Open <strong>&#9432; Info</strong> in the panel and press <strong>Share Log</strong> at the bottom. Send the short address it gives you (such as <code>vidya.firer.at/log/ABC123</code>) with your report. See <a href="#log">When something goes wrong</a>.</p>
 						</div>
 					</details>
 
