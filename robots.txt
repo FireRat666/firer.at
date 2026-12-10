@@ -1,4 +1,9 @@
+# Content Signals (https://contentsignals.org/): how this site's content may be used.
+# search: building a search index and showing links and snippets in results.
+# ai-input: feeding content into AI models to answer a question (for example AI search answers).
+# ai-train: training or fine-tuning AI models.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /*.banter$
 

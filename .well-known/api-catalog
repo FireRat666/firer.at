@@ -1,0 +1,22 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://firer.at/.well-known/api-catalog",
+      "item": [
+        { "href": "https://cah-api.firer.at/", "title": "CAH Serverless API" }
+      ]
+    },
+    {
+      "anchor": "https://cah-api.firer.at/",
+      "service-doc": [
+        { "href": "https://cah-api.firer.at/", "type": "text/html", "title": "CAH Serverless API docs: /api/sets, /api/sets/:id, /api/multi, /api/sheets" }
+      ],
+      "describedby": [
+        { "href": "https://github.com/FireRat666/CAH-Serverless-API", "type": "text/html", "title": "Source code and README" }
+      ],
+      "related": [
+        { "href": "https://jah.firer.at/", "type": "text/html", "title": "JSON Against Humanity, the card dataset the API serves" }
+      ]
+    }
+  ]
+}
